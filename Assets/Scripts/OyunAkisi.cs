@@ -1,0 +1,56 @@
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+/// <summary>
+/// Sahneler arası geçişleri tek yerde toplar.
+/// Sahne sırası (proposal): AnaMenu → YolHaritasi → level1..level7 → (dönüşüm + bölüm sonu) → Son.
+/// Menü butonları (Nisa) ve bölüm yöneticisi sahne değiştirmek için bunu çağırır.
+/// </summary>
+public static class OyunAkisi
+{
+    public const string AnaMenuSahnesi = "AnaMenu";
+    public const string YolHaritasiSahnesi = "YolHaritasi";
+    public const string SonSahnesi = "Son";
+    /// <summary>6 durak + 1 final (Çay Bahçesi, kedi kovalamacası).</summary>
+    public const int BolumSayisi = 7;
+    private const string BolumOneki = "level";
+
+    private static string BolumSahnesi(int bolum) => BolumOneki + bolum;
+
+    /// <summary>Sahne Build Profiles listesinde var mı?</summary>
+    public static bool BolumVarMi(int bolum) => SahneVarMi(BolumSahnesi(bolum));
+
+    private static bool SahneVarMi(string ad) => Application.CanStreamedLevelBeLoaded(ad);
+
+    public static void BolumYukle(int bolum)
+    {
+        if (BolumVarMi(bolum))
+            SceneManager.LoadScene(BolumSahnesi(bolum));
+        else
+            OyunuBitir(); // Son bölümden sonra (ya da henüz yapılmamış bölümde) oyun biter.
+    }
+
+    /// <summary>Ana menüdeki "Oyuna Başla": yol haritasına, o yoksa kalınan bölüme gider.</summary>
+    public static void OyunaBasla()
+    {
+        if (SahneVarMi(YolHaritasiSahnesi))
+            SceneManager.LoadScene(YolHaritasiSahnesi);
+        else
+            BolumYukle(Mathf.Min(KayitSistemi.AcikBolum, BolumSayisi));
+    }
+
+    /// <summary>Son sahnesi (toplam yıldız, "Usta Çaycı" rozeti); henüz yoksa ana menü.</summary>
+    public static void OyunuBitir()
+    {
+        if (SahneVarMi(SonSahnesi))
+            SceneManager.LoadScene(SonSahnesi);
+        else
+            AnaMenuyeDon();
+    }
+
+    public static void SonrakiBolum(int simdikiBolum) => BolumYukle(simdikiBolum + 1);
+
+    public static void YenidenBaslat() => SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+
+    public static void AnaMenuyeDon() => SceneManager.LoadScene(AnaMenuSahnesi);
+}
