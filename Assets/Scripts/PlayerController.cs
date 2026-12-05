@@ -80,6 +80,7 @@ public class PlayerController : MonoBehaviour
     private void Update()
     {
         if (durdu) return;
+        if (Time.timeScale == 0f) return; // duraklatıldıysa (tanıtım kartı, duraklat menüsü) tuşlar işlemesin
  
         KorunmayiGuncelle();
  

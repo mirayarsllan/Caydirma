@@ -39822,6 +39822,7 @@ GameObject:
   - component: {fileID: 773384140}
   - component: {fileID: 773384142}
   - component: {fileID: 773384143}
+  - component: {fileID: 773384144}
   m_Layer: 0
   m_Name: BolumYoneticisi
   m_TagString: Untagged
@@ -39885,6 +39886,37 @@ MonoBehaviour:
   bitisZ: 430
   kuruRenk: {r: 0.36, g: 0.21, b: 0.11, a: 1}
   kivrilmaOrani: 0.6
+--- !u!114 &773384144
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 773384138}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 54c04a2ebdbbbb647be4d24a6b2dc487, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BolumTanitimi
+  ogeler:
+  - ad: Aroma
+    model: {fileID: 1320536196633559765, guid: f716a275a9d6c2d4796e74f9e29cf00f, type: 3}
+    tur: 0
+  - ad: Silindir
+    model: {fileID: 6402865979348136112, guid: e35990953570bbe41bbbeb1fca9d4909, type: 3}
+    tur: 1
+  - ad: Kasa
+    model: {fileID: 855233012785818897, guid: 797666b3f6d21c84da133b4f6c51ec3d, type: 3}
+    tur: 1
+  - ad: Kanca
+    model: {fileID: 6523933234727819669, guid: 102748bbcdf9a2e4e9635509ea899fd9, type: 3}
+    tur: 2
+  - ad: "Kasa Y\u0131\u011F\u0131n\u0131"
+    model: {fileID: 1660064864449408889, guid: b51856762d3d6864482a3deb12a67ddd, type: 3}
+    tur: 3
+  yenilik: "Bantlara dikkat: H h\u0131zland\u0131r\u0131r, Y yava\u015Flat\u0131r.
+    Yapra\u011F\u0131n ko\u015Ftuk\xE7a kurur!"
+  herSeferindeGoster: 0
 --- !u!1 &773850943
 GameObject:
   m_ObjectHideFlags: 0

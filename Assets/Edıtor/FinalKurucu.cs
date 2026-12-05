@@ -76,25 +76,13 @@ public static class FinalKurucu
         }
     }
  
-    private static void Bardak(GameObject player)
+    /// <summary>Karakter bardağını (yüz, kollar, bacaklar, buhar, animasyon) verilen objenin altına kurar. Son sahnesi de kullanır.</summary>
+    public static GameObject BardakOlustur(Transform ebeveyn)
     {
-        Transform gorsel = player.transform.Find("Gorsel");
-        if (gorsel == null) { Debug.LogError("FinalKurucu: Player > Gorsel yok."); return; }
- 
-        Transform eski = gorsel.Find("Bardak");
-        if (eski != null) Undo.DestroyObjectImmediate(eski.gameObject);
- 
-        // Düzenleme modunda diğer biçimler (tohum, yaprak) bardağın içinde görünmesin. Oyunda zaten Karakter Bicimi yönetir.
-        foreach (Transform cocuk in gorsel)
-        {
-            Undo.RecordObject(cocuk.gameObject, "Gizle");
-            cocuk.gameObject.SetActive(false);
-        }
- 
         GameObject bardak = new GameObject("Bardak");
         Undo.RegisterCreatedObjectUndo(bardak, "Bardak");
         Transform b = bardak.transform;
-        b.SetParent(gorsel, false);
+        b.SetParent(ebeveyn, false);
  
         Material cay = Isikli("Cay", "#9a2208", 0.25f);                    // tavşan kanı çay, hafif parlak
         cay.SetFloat("_Smoothness", 0.95f);
@@ -111,10 +99,10 @@ public static class FinalKurucu
  
         // Gorsel'in merkezi karakterin ortası; y = -1 yer. Bacaklar -1..-0.62, bardak -0.62..0.8.
         // Bardak tek parça, pürüzsüz bir şekil: ince belli profil eğrisi kendi ekseni etrafında döndürülür.
-        Parcali(b, "Cay", TornaMesh("BardakCay", -0.6f, 0.46f, 0.93f, true, true), cay);
-        Parcali(b, "CayYuzeyi", TornaMesh("BardakCayYuzeyi", 0.455f, 0.47f, 0.95f, true, false), cayAcik);
-        Parcali(b, "Cam", TornaMesh("BardakCam", -0.62f, 0.8f, 1f, false, true), cam);
-        Parcali(b, "CamKenar", TornaMesh("BardakKenar", 0.77f, 0.8f, 1.01f, false, false), camKenar);
+        Parcali(b, "Cay", CayMeshi(), cay);
+        Parcali(b, "CayYuzeyi", CayYuzeyMeshi(), cayAcik);
+        Parcali(b, "Cam", CamMeshi(), cam);
+        Parcali(b, "CamKenar", KenarMeshi(), camKenar);
         Parca(PrimitiveType.Cube, "Parlama", b, new Vector3(-0.25f, 0.1f, 0.3f), new Vector3(0.04f, 0.7f, 0.01f), camKenar, new Vector3(0, -40, 3));
  
         // Yüz (bardağın önünde, gittiği yöne bakar)
@@ -147,6 +135,26 @@ public static class FinalKurucu
         ao.FindProperty("sagBacak").objectReferenceValue = sagBacak;
         ao.FindProperty("buharlar").arraySize = 0;
         ao.ApplyModifiedProperties();
+ 
+        return bardak;
+    }
+ 
+    private static void Bardak(GameObject player)
+    {
+        Transform gorsel = player.transform.Find("Gorsel");
+        if (gorsel == null) { Debug.LogError("FinalKurucu: Player > Gorsel yok."); return; }
+ 
+        Transform eski = gorsel.Find("Bardak");
+        if (eski != null) Undo.DestroyObjectImmediate(eski.gameObject);
+ 
+        // Düzenleme modunda diğer biçimler (tohum, yaprak) bardağın içinde görünmesin. Oyunda zaten Karakter Bicimi yönetir.
+        foreach (Transform cocuk in gorsel)
+        {
+            Undo.RecordObject(cocuk.gameObject, "Gizle");
+            cocuk.gameObject.SetActive(false);
+        }
+ 
+        GameObject bardak = BardakOlustur(gorsel);
  
         // KarakterBicimi'ne kaydet ve başlangıç biçimi yap
         KarakterBicimi kb = player.GetComponent<KarakterBicimi>();
@@ -249,7 +257,7 @@ public static class FinalKurucu
     };
  
     /// <summary>Verilen yükseklikte bardağın yarıçapı (profil noktaları arasında yumuşak geçiş).</summary>
-    private static float Yaricap(float y)
+    internal static float Yaricap(float y)
     {
         if (y <= Profil[0].x) return Profil[0].y;
         for (int i = 0; i < Profil.Length - 1; i++)
@@ -265,8 +273,21 @@ public static class FinalKurucu
     }
  
     /// <summary>Profili Y ekseni etrafında döndürüp mesh yapar ve proje içine kaydeder.</summary>
+    // Bardağın parçaları. Çay ağzına kadar dolu (üstte ince bir cam payı kalır).
+    internal static Mesh CayMeshi() => TornaMesh("BardakCayDolu", -0.6f, 0.7f, 0.93f, true, true);
+    internal static Mesh CayYuzeyMeshi() => TornaMesh("BardakCayYuzeyiDolu", 0.695f, 0.71f, 0.95f, true, false);
+    internal static Mesh CamMeshi() => TornaMesh("BardakCam", -0.62f, 0.8f, 1f, false, true);
+    internal static Mesh KenarMeshi() => TornaMesh("BardakKenar", 0.77f, 0.8f, 1.01f, false, false);
+ 
+    /// <summary>
+    /// Mesh daha önce kaydedildiyse onu kullanır. (Eskiden her bardakta silip yeniden yapıyordu;
+    /// bu yüzden önceki bardakların çayı ve camı kayboluyordu.)
+    /// </summary>
     private static Mesh TornaMesh(string ad, float yAlt, float yUst, float olcek, bool ustKapak, bool altKapak)
     {
+        Mesh kayitli = AssetDatabase.LoadAssetAtPath<Mesh>(MalzemeKlasoru + "/" + ad + ".asset");
+        if (kayitli != null) return kayitli;
+ 
         const int halka = 40, dilim = 48;
         var v = new System.Collections.Generic.List<Vector3>();
         var n = new System.Collections.Generic.List<Vector3>();
@@ -301,7 +322,6 @@ public static class FinalKurucu
         mesh.RecalculateBounds();
  
         string yol = MalzemeKlasoru + "/" + ad + ".asset";
-        if (AssetDatabase.LoadAssetAtPath<Mesh>(yol) != null) AssetDatabase.DeleteAsset(yol);
         if (!AssetDatabase.IsValidFolder("Assets/Materials")) AssetDatabase.CreateFolder("Assets", "Materials");
         if (!AssetDatabase.IsValidFolder(MalzemeKlasoru)) AssetDatabase.CreateFolder("Assets/Materials", "Final");
         AssetDatabase.CreateAsset(mesh, yol);
@@ -341,7 +361,7 @@ public static class FinalKurucu
     {
         GameObject go = new GameObject("Buhar");
         go.transform.SetParent(ebeveyn, false);
-        go.transform.localPosition = new Vector3(0f, 0.5f, 0f);
+        go.transform.localPosition = new Vector3(0f, 0.72f, 0f);
         go.transform.localEulerAngles = new Vector3(-90f, 0f, 0f); // yukarı doğru
  
         ParticleSystem ps = go.AddComponent<ParticleSystem>();
@@ -481,13 +501,13 @@ public static class FinalKurucu
 ";
  
     // ---------- Malzemeler (görseldeki renkler) ----------
-    private static Material Kilim() => Malzeme("Kilim", "#b33a2e");
-    private static Material KilimDesen() => Malzeme("KilimDesen", "#2b3a67");
-    private static Material KilimKenar() => Malzeme("KilimKenar", "#f1e4c8");
-    private static Material Tahta() => Malzeme("SandalyeTahta", "#9a6332");
+    internal static Material Kilim() => Malzeme("Kilim", "#b33a2e");
+    internal static Material KilimDesen() => Malzeme("KilimDesen", "#2b3a67");
+    internal static Material KilimKenar() => Malzeme("KilimKenar", "#f1e4c8");
+    internal static Material Tahta() => Malzeme("SandalyeTahta", "#9a6332");
     private static Material Pismis() => Malzeme("Saksi", "#c0623a");
-    private static Material Yesil() => Malzeme("Bitki", "#4f9a35");
-    private static Material Altin() => Malzeme("Altin", "#d4a017", 1f, 0.8f);
+    internal static Material Yesil() => Malzeme("Bitki", "#4f9a35");
+    internal static Material Altin() => Malzeme("Altin", "#d4a017", 1f, 0.8f);
     private static Material Gumus() => Malzeme("Gumus", "#c9ccd1", 1f, 0.8f);
  
     [MenuItem("Caydirma/Final Engel Prefablarini Olustur")]
@@ -556,7 +576,7 @@ public static class FinalKurucu
     }
  
     // ---------- Modeller (taban noktası 'yer' = zemin) ----------
-    private static void SandalyeModeli(Transform g, Vector3 yer, float yon)
+    internal static void SandalyeModeli(Transform g, Vector3 yer, float yon)
     {
         Transform t = Grup("Sandalye", g);
         t.localPosition = yer;
@@ -572,7 +592,7 @@ public static class FinalKurucu
             Parca(PrimitiveType.Cube, "Cita", t, new Vector3(0, 0.68f + i * 0.13f, 0.38f), new Vector3(0.8f, 0.06f, 0.04f), tahta);
     }
  
-    private static void SaksiModeli(Transform g, Vector3 yer, float olcek)
+    internal static void SaksiModeli(Transform g, Vector3 yer, float olcek)
     {
         Transform t = Grup("Saksi", g);
         t.localPosition = yer;
@@ -589,7 +609,7 @@ public static class FinalKurucu
         }
     }
  
-    private static void MasaModeli(Transform g, Vector3 yer, bool bardakli)
+    internal static void MasaModeli(Transform g, Vector3 yer, bool bardakli)
     {
         Transform t = Grup("Masa", g);
         t.localPosition = yer;
@@ -613,7 +633,7 @@ public static class FinalKurucu
         }
     }
  
-    private static void SemaverModeli(Transform g, Vector3 yer)
+    internal static void SemaverModeli(Transform g, Vector3 yer)
     {
         Transform t = Grup("Semaver", g);
         t.localPosition = yer;
@@ -782,7 +802,7 @@ public static class FinalKurucu
         }
     }
  
-    private static void Gunduz()
+    internal static void Gunduz()
     {
         Light gunes = null;
         foreach (Light l in Object.FindObjectsByType<Light>(FindObjectsSortMode.None))
@@ -864,7 +884,7 @@ public static class FinalKurucu
     }
  
     /// <summary>URP'de yarı saydam malzeme (cam, buhar).</summary>
-    private static Material Saydam(string ad, string hex, float alfa)
+    internal static Material Saydam(string ad, string hex, float alfa)
     {
         Material m = Malzeme(ad, hex, 0f, 0.95f);
         ColorUtility.TryParseHtmlString(hex, out Color c);
@@ -894,14 +914,14 @@ public static class FinalKurucu
         so.ApplyModifiedProperties();
     }
  
-    private static Transform Grup(string ad, Transform ebeveyn)
+    internal static Transform Grup(string ad, Transform ebeveyn)
     {
         Transform t = new GameObject(ad).transform;
         t.SetParent(ebeveyn, false);
         return t;
     }
  
-    private static void Parca(PrimitiveType tip, string ad, Transform ebeveyn, Vector3 konum, Vector3 olcek, Material m, Vector3 aci = default)
+    internal static void Parca(PrimitiveType tip, string ad, Transform ebeveyn, Vector3 konum, Vector3 olcek, Material m, Vector3 aci = default)
     {
         GameObject go = GameObject.CreatePrimitive(tip);
         go.name = ad;
@@ -913,7 +933,7 @@ public static class FinalKurucu
         go.GetComponent<MeshRenderer>().sharedMaterial = m;
     }
  
-    private static Material Isikli(string ad, string hex, float guc)
+    internal static Material Isikli(string ad, string hex, float guc)
     {
         Material m = Malzeme(ad, hex);
         ColorUtility.TryParseHtmlString(hex, out Color c);
@@ -923,7 +943,7 @@ public static class FinalKurucu
         return m;
     }
  
-    private static Material Malzeme(string ad, string hex, float metal = 0f, float parlaklik = 0.15f)
+    internal static Material Malzeme(string ad, string hex, float metal = 0f, float parlaklik = 0.15f)
     {
         if (!AssetDatabase.IsValidFolder("Assets/Materials")) AssetDatabase.CreateFolder("Assets", "Materials");
         if (!AssetDatabase.IsValidFolder(MalzemeKlasoru)) AssetDatabase.CreateFolder("Assets/Materials", "Final");

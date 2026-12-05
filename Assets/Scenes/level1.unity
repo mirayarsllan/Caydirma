@@ -111462,6 +111462,7 @@ GameObject:
   - component: {fileID: 773384140}
   - component: {fileID: 773384142}
   - component: {fileID: 773384141}
+  - component: {fileID: 773384143}
   m_Layer: 0
   m_Name: BolumYoneticisi
   m_TagString: Untagged
@@ -111522,6 +111523,39 @@ MonoBehaviour:
   yenidenBaslamaGecikmesi: 1
   otomatikGecis: 1
   sonrakiBolumGecikmesi: 2
+--- !u!114 &773384143
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 773384138}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 54c04a2ebdbbbb647be4d24a6b2dc487, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BolumTanitimi
+  ogeler:
+  - ad: "Su Damlas\u0131"
+    model: {fileID: 3745595516968611621, guid: c00ae8796e2a9ef4abd9317f1ddba5df, type: 3}
+    tur: 0
+  - ad: "\xC7ak\u0131l"
+    model: {fileID: 5424416457333541021, guid: 3b44ddf92f36557468da4197856d7a07, type: 3}
+    tur: 1
+  - ad: "K\xF6k"
+    model: {fileID: 1185109043662763899, guid: ec6ead32bf19f69468f0797a839069fa, type: 3}
+    tur: 1
+  - ad: "Bah\xE7e Makas\u0131"
+    model: {fileID: 7958090031247682111, guid: 2b77571fc56ff3645a552fa299d656f6, type: 3}
+    tur: 2
+  - ad: "Ku\u015F"
+    model: {fileID: 3029929724743344850, guid: 84a99b7b74cf602479dbdd9f2b81f375, type: 3}
+    tur: 2
+  - ad: "\xC7ay \xD6be\u011Fi"
+    model: {fileID: 8275726700035166702, guid: 66b120dad8fcee048a01713f53066fbf, type: 3}
+    tur: 3
+  yenilik: "Su damlas\u0131 topla: 6 damlada tohumun filizlenip yapra\u011Fa d\xF6n\xFC\u015F\xFCr!"
+  herSeferindeGoster: 0
 --- !u!1 &773576347
 GameObject:
   m_ObjectHideFlags: 0
