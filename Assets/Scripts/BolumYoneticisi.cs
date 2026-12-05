@@ -14,7 +14,7 @@ public class BolumYoneticisi : MonoBehaviour
     public static BolumYoneticisi Ornek { get; private set; }
 
     [Header("Bölüm")]
-    [Tooltip("Bu sahnenin bölüm numarası (Bolum1 sahnesi için 1).")]
+    [Tooltip("Bu sahnenin bölüm numarası (level1 sahnesi için 1).")]
     [SerializeField] private int bolumNumarasi = 1;
     [Tooltip("Bölümü bitirmek için verilen süre (saniye).")]
     [SerializeField] private float bolumSuresi = 60f;
@@ -121,7 +121,7 @@ public class BolumYoneticisi : MonoBehaviour
     }
 
     /// <summary>Bölüm sonu ekranındaki "Devam" butonu da bunu çağırabilir.</summary>
-    public void SonrakiBolumeGec() => OyunAkisi.SonrakiBolum(bolumNumarasi);
+    public void SonrakiBolumeGec() => OyunAkisi.BolumKazanildi(bolumNumarasi);
 
     /// <summary>Duraklatma butonu ve Esc için: oyunu durdurur ya da devam ettirir.</summary>
     public void Duraklat(bool durdur)

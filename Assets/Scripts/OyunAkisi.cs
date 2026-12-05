@@ -3,7 +3,7 @@ using UnityEngine.SceneManagement;
 
 /// <summary>
 /// Sahneler arası geçişleri tek yerde toplar.
-/// Sahne sırası (proposal): AnaMenu → YolHaritasi → level1..level7 → (dönüşüm + bölüm sonu) → Son.
+/// Sahne sırası (proposal): AnaMenu → YolHaritasi → level1 → Donusum → level2 → Donusum ... → level7 → Son.
 /// Menü butonları (Nisa) ve bölüm yöneticisi sahne değiştirmek için bunu çağırır.
 /// </summary>
 public static class OyunAkisi
@@ -11,6 +11,7 @@ public static class OyunAkisi
     public const string AnaMenuSahnesi = "AnaMenu";
     public const string YolHaritasiSahnesi = "YolHaritasi";
     public const string SonSahnesi = "Son";
+    public const string DonusumSahnesiAdi = "Donusum";
     /// <summary>6 durak + 1 final (Çay Bahçesi, kedi kovalamacası).</summary>
     public const int BolumSayisi = 7;
     private const string BolumOneki = "level";
@@ -46,6 +47,25 @@ public static class OyunAkisi
             SceneManager.LoadScene(SonSahnesi);
         else
             AnaMenuyeDon();
+    }
+
+    /// <summary>En son bitirilen bölüm. Dönüşüm sahnesi hangi dönüşümü oynatacağını buradan bilir.</summary>
+    public static int SonBitenBolum { get; private set; }
+
+    /// <summary>
+    /// Bölüm kazanılınca çağrılır: önce dönüşüm sahnesi, sonra sıradaki bölüm.
+    /// Final bölümünden sonra Son sahnesine gider.
+    /// </summary>
+    public static void BolumKazanildi(int bolum)
+    {
+        SonBitenBolum = bolum;
+
+        if (bolum >= BolumSayisi)
+            OyunuBitir();
+        else if (SahneVarMi(DonusumSahnesiAdi))
+            SceneManager.LoadScene(DonusumSahnesiAdi);
+        else
+            SonrakiBolum(bolum); // Dönüşüm sahnesi henüz yoksa doğrudan sıradaki bölüme.
     }
 
     public static void SonrakiBolum(int simdikiBolum) => BolumYukle(simdikiBolum + 1);
