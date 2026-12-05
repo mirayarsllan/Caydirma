@@ -1,6 +1,6 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
-
+ 
 /// <summary>
 /// Sahneler arası geçişleri tek yerde toplar.
 /// Sahne sırası (proposal): AnaMenu → YolHaritasi → level1 → Donusum → level2 → Donusum ... → level7 → Son.
@@ -15,14 +15,14 @@ public static class OyunAkisi
     /// <summary>6 durak + 1 final (Çay Bahçesi, kedi kovalamacası).</summary>
     public const int BolumSayisi = 7;
     private const string BolumOneki = "level";
-
+ 
     private static string BolumSahnesi(int bolum) => BolumOneki + bolum;
-
+ 
     /// <summary>Sahne Build Profiles listesinde var mı?</summary>
     public static bool BolumVarMi(int bolum) => SahneVarMi(BolumSahnesi(bolum));
-
+ 
     private static bool SahneVarMi(string ad) => Application.CanStreamedLevelBeLoaded(ad);
-
+ 
     public static void BolumYukle(int bolum)
     {
         if (BolumVarMi(bolum))
@@ -30,7 +30,7 @@ public static class OyunAkisi
         else
             OyunuBitir(); // Son bölümden sonra (ya da henüz yapılmamış bölümde) oyun biter.
     }
-
+ 
     /// <summary>Ana menüdeki "Oyuna Başla": yol haritasına, o yoksa kalınan bölüme gider.</summary>
     public static void OyunaBasla()
     {
@@ -39,7 +39,7 @@ public static class OyunAkisi
         else
             BolumYukle(Mathf.Min(KayitSistemi.AcikBolum, BolumSayisi));
     }
-
+ 
     /// <summary>Son sahnesi (toplam yıldız, "Usta Çaycı" rozeti); henüz yoksa ana menü.</summary>
     public static void OyunuBitir()
     {
@@ -48,18 +48,32 @@ public static class OyunAkisi
         else
             AnaMenuyeDon();
     }
-
+ 
+    /// <summary>Bölümlerin adları (bölüm sonu ekranında yazılır). 0. eleman = Bölüm 1.</summary>
+    public static readonly string[] BolumAdlari =
+    {
+        "Çay Tarlası", "Çay Fabrikası", "Market", "Kahvaltı Masası", "Gün Tabağı", "Kahvehane", "Çay Bahçesi"
+    };
+ 
+    public static string BolumAdi(int bolum) =>
+        bolum >= 1 && bolum <= BolumAdlari.Length ? BolumAdlari[bolum - 1] : "Bölüm " + bolum;
+ 
     /// <summary>En son bitirilen bölüm. Dönüşüm sahnesi hangi dönüşümü oynatacağını buradan bilir.</summary>
     public static int SonBitenBolum { get; private set; }
-
+    /// <summary>En son bitirilen bölümde alınan puan ve yıldız (bölüm sonu ekranı için).</summary>
+    public static int SonPuan { get; private set; }
+    public static int SonYildiz { get; private set; }
+ 
     /// <summary>
     /// Bölüm kazanılınca çağrılır: önce dönüşüm sahnesi, sonra sıradaki bölüm.
     /// Final bölümünden sonra Son sahnesine gider.
     /// </summary>
-    public static void BolumKazanildi(int bolum)
+    public static void BolumKazanildi(int bolum, int puan, int yildiz)
     {
         SonBitenBolum = bolum;
-
+        SonPuan = puan;
+        SonYildiz = yildiz;
+ 
         if (bolum >= BolumSayisi)
             OyunuBitir();
         else if (SahneVarMi(DonusumSahnesiAdi))
@@ -67,10 +81,18 @@ public static class OyunAkisi
         else
             SonrakiBolum(bolum); // Dönüşüm sahnesi henüz yoksa doğrudan sıradaki bölüme.
     }
-
+ 
     public static void SonrakiBolum(int simdikiBolum) => BolumYukle(simdikiBolum + 1);
-
+ 
     public static void YenidenBaslat() => SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
-
-    public static void AnaMenuyeDon() => SceneManager.LoadScene(AnaMenuSahnesi);
+ 
+    public static void AnaMenuyeDon()
+    {
+        // Ana menü henüz yapılmadıysa hata vermesin, 1. bölüme dönsün.
+        if (SahneVarMi(AnaMenuSahnesi))
+            SceneManager.LoadScene(AnaMenuSahnesi);
+        else
+            SceneManager.LoadScene(BolumSahnesi(1));
+    }
 }
+ 
