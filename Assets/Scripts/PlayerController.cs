@@ -48,6 +48,15 @@ public class PlayerController : MonoBehaviour
     /// <summary>Zemin etkileri (yapışkan, kaygan) ve bantlar hızı bu çarpanla değiştirebilir. 1 = normal.</summary>
     public float HizCarpani { get; set; } = 1f;
  
+    /// <summary>Karakter yerde mi (havada değil mi)? Kahkaha sarsıntısı gibi engeller kullanır.</summary>
+    public bool YerdeMi => kontrolcu != null && kontrolcu.isGrounded;
+ 
+    /// <summary>Dışarıdan bir şerit kaydırma (ör. sarsıntıda havadaki bardak yana kayar). -1 sol, +1 sağ.</summary>
+    public void SeriteKaydir(int yon) => SeritDegistir(yon);
+ 
+    /// <summary>Şu anki şerit: -1 sol, 0 orta, 1 sağ.</summary>
+    public int MevcutSerit => mevcutSerit;
+ 
     // Şerit numarası: -1 = sol, 0 = orta, 1 = sağ. Oyun orta şeritte başlar.
     private int mevcutSerit = 0;
     private float dikeyHiz;

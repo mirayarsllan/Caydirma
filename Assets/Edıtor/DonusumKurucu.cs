@@ -180,7 +180,7 @@ public static class DonusumKurucu
     }
  
     /// <summary>Bardağın altına çiçekli çay tabağı: beyaz porselen, kenarında pembe-beyaz çiçekler.</summary>
-    private static void CicekliTabak(Transform bardak, bool altinKenar)
+    internal static void CicekliTabak(Transform bardak, bool altinKenar)
     {
         Material porselen = FinalKurucu.Malzeme("TabakPorselen", "#fbfaf6", 0f, 0.7f);
         Material pembe = FinalKurucu.Malzeme("CicekPembe", "#f48fb1", 0f, 0.6f);
