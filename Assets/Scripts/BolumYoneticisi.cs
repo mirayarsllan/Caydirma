@@ -174,6 +174,9 @@ public class BolumYoneticisi : MonoBehaviour
         }
     }
  
+    /// <summary>Engel dışı bir sebeple kaybetme (örneğin finalde kedinin yakalaması). Hak sistemine bakmaz.</summary>
+    public void DisSebepleKaybet(string sebep) => Kaybet(sebep);
+ 
     private void Kaybet(string sebep)
     {
         if (BolumBitti) return;
