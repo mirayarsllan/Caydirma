@@ -189,7 +189,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1911404583904313872}
-  - component: {fileID: 5170799008442134988}
+  - component: {fileID: 3940247969103545903}
   m_Layer: 0
   m_Name: Serbet
   m_TagString: Untagged
@@ -213,7 +213,7 @@ Transform:
   - {fileID: 9000142794165619886}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &5170799008442134988
+--- !u!114 &3940247969103545903
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -222,7 +222,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 8095042786112005998}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2be62c774018a4d618f4d2398d7d1dd2, type: 3}
+  m_Script: {fileID: 11500000, guid: 7e7c7e3729b0aaa419fede96b9ffb7bd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BalLekesi
   yavaslatma: 0.6

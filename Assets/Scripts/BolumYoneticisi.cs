@@ -60,6 +60,11 @@ public class BolumYoneticisi : MonoBehaviour
     public event Action<string> BolumKaybedildi;
 
     public int BolumNumarasi => bolumNumarasi;
+    /// <summary>Oyun ekranındaki yıldız çubuğu için: 2 ve 3 yıldız sınırları.</summary>
+    public int IkiYildizIcinOdul => ikiYildizIcinOdul;
+    public int UcYildizIcinOdul => ucYildizIcinOdul;
+    /// <summary>Kaybettikten sonra bölümün baştan başlamasına kalan süre (geri sayım için).</summary>
+    public float YenidenBaslamaGecikmesi => yenidenBaslamaGecikmesi;
     public int ToplananOdul { get; private set; }
     public int ToplamOdul { get; private set; }
     public float KalanSure { get; private set; }

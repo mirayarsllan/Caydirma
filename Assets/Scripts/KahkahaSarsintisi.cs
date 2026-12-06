@@ -57,13 +57,12 @@ public class KahkahaSarsintisi : MonoBehaviour
             oyuncu.SeriteKaydir(yon);
         }
 
-        // Kamera sarsıntısı (kamera takip scripti her karede yerini düzeltir, biz üstüne titreşim ekleriz)
-        Transform kamera = Camera.main != null ? Camera.main.transform : null;
-        for (float t = 0f; t < sarsintiSuresi && kamera != null; t += Time.deltaTime)
+        // Kamera sarsıntısı: KameraTakip her karede kamerayı yerine koyduğu için titreşim ondan SONRA eklenir.
+        if (Camera.main != null)
         {
-            yield return new WaitForEndOfFrame();
-            float g = sarsintiGucu * (1f - t / sarsintiSuresi);
-            kamera.position += new Vector3(Random.Range(-g, g), Random.Range(-g, g), 0f);
+            KameraSarsintisi ks = Camera.main.GetComponent<KameraSarsintisi>();
+            if (ks == null) ks = Camera.main.gameObject.AddComponent<KameraSarsintisi>();
+            ks.Sars(sarsintiSuresi, sarsintiGucu);
         }
     }
 

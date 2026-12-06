@@ -6,6 +6,12 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Scenes/AnaMenu.unity
+    guid: 62980a97b6293bf45b373496d23160ae
+  - enabled: 1
+    path: Assets/YolHaritasi.unity
+    guid: 5a47cb3d8c52e2e40941b3673ab4bca9
+  - enabled: 1
     path: Assets/Scenes/level1.unity
     guid: 99c9720ab356a0642a771bea13969a05
   - enabled: 1
