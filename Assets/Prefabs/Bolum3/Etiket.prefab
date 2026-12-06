@@ -66,7 +66,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 0}
+  - {fileID: 2100000, guid: 862ccbfd7af7bd44a92ecd7094259c9a, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -191,7 +191,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 0}
+  - {fileID: 2100000, guid: 862ccbfd7af7bd44a92ecd7094259c9a, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -281,7 +281,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 0}
+  - {fileID: 2100000, guid: 862ccbfd7af7bd44a92ecd7094259c9a, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -371,7 +371,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 0}
+  - {fileID: 2100000, guid: 862ccbfd7af7bd44a92ecd7094259c9a, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -477,9 +477,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ee6b314b619e3b14081ab8cdb4e4a3b6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CayFormDegistirici
-  donusumEsigi: 5
-  buyukPaketeGecinceBuyut: 1
-  buyukPaketOlcekCarpani: 1.25
-  posetCayObjesi: {fileID: 1096309490526033171}
-  buyukCayPaketiObjesi: {fileID: 0}
-  kaynakDavranis: {fileID: 0}
+  cayPosetiMaksAltin: 2
+  paketCayBaslangicAltin: 3
+  paketModundaBuyut: 1
+  paketOlcekCarpani: 1.25
+  digerCocuklariGizle: 1
+  manuelAltinTest: 0

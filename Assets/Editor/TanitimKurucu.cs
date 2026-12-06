@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
-
+ 
 /// <summary>
 /// Menü: Caydirma > Bolum Tanitimini Kur   (bir bölüm sahnesi açıkken)
 /// BolumYoneticisi objesine BolumTanitimi ekler ve bölümün ödül/engel listesini doldurur.
@@ -17,7 +17,7 @@ public static class TanitimKurucu
         public TanitimTuru tur;
         public Oge(string ad, string prefab, TanitimTuru tur) { this.ad = ad; this.prefab = prefab; this.tur = tur; }
     }
-
+ 
     private static readonly Dictionary<string, (string yenilik, Oge[] ogeler)> Bolumler = new Dictionary<string, (string, Oge[])>
     {
         { "level1", ("Su damlası topla: 6 damlada tohumun filizlenip yaprağa dönüşür!", new[]
@@ -45,6 +45,7 @@ public static class TanitimKurucu
                 new Oge("Köprü Kaşık", "Bolum4/Kasik", TanitimTuru.Kay),
                 new Oge("Uzanan El", "Bolum4/El", TanitimTuru.Kay),
                 new Oge("Çaydanlık", "Bolum4/Caydanlik", TanitimTuru.SeritDegistir),
+                new Oge("Bal Lekesi", "Bolum4/Bal", TanitimTuru.Dikkat),
                 new Oge("Menemen", "Bolum4/Menemen", TanitimTuru.Dikkat),
             }) },
         { "level5", ("Kahkaha sarsıntısı! \"Ha-ha-ha!\" balonunu görünce hemen zıpla: sarsıntıda yerde olan bardak devrilir.", new[]
@@ -75,7 +76,7 @@ public static class TanitimKurucu
                 new Oge("Işık Zinciri", "Final/IsikZinciri", TanitimTuru.Kay),
             }) },
     };
-
+ 
     [MenuItem("Caydirma/Bolum Tanitimini Kur")]
     private static void Kur()
     {
@@ -85,10 +86,10 @@ public static class TanitimKurucu
             EditorUtility.DisplayDialog("Bolum Tanitimi", "Bu sahnede BolumYoneticisi yok. Bir bölüm sahnesi aç (level1, level2...).", "Tamam");
             return;
         }
-
+ 
         BolumTanitimi bt = by.GetComponent<BolumTanitimi>();
         if (bt == null) bt = Undo.AddComponent<BolumTanitimi>(by.gameObject);
-
+ 
         string sahne = EditorSceneManager.GetActiveScene().name;
         if (!Bolumler.TryGetValue(sahne, out var bilgi))
         {
@@ -101,7 +102,7 @@ public static class TanitimKurucu
             EditorSceneManager.MarkSceneDirty(EditorSceneManager.GetActiveScene());
             return;
         }
-
+ 
         SerializedObject so = new SerializedObject(bt);
         so.FindProperty("yenilik").stringValue = bilgi.yenilik;
         SerializedProperty liste = so.FindProperty("ogeler");
@@ -122,3 +123,4 @@ public static class TanitimKurucu
         Debug.Log("TanitimKurucu: " + sahne + " tanıtım kartı hazır (" + bilgi.ogeler.Length + " öğe).");
     }
 }
+ 
