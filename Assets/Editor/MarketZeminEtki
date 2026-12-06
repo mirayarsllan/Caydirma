@@ -1,0 +1,45 @@
+using System.Reflection;
+using UnityEngine;
+
+public class MarketZeminEtki : MonoBehaviour
+{
+    public enum EtkiTipi
+    {
+        Hizlandir,
+        Yavaslat,
+        Kaygan
+    }
+
+    [SerializeField] private EtkiTipi etkiTipi = EtkiTipi.Yavaslat;
+    [SerializeField] private float hizCarpani = 0.72f;
+    [SerializeField] private float etkiSuresi = 2.0f;
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (!other.CompareTag("Player") && other.GetComponentInParent<PlayerController>() == null)
+            return;
+
+        PlayerController pc = other.GetComponentInParent<PlayerController>();
+        if (pc == null) return;
+
+        FieldInfo hizAlan = pc.GetType().GetField(
+            "ileriHiz",
+            BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public
+        );
+        if (hizAlan == null || hizAlan.FieldType != typeof(float)) return;
+
+        float mevcutHiz = (float)hizAlan.GetValue(pc);
+        float hedefHiz = mevcutHiz * hizCarpani;
+        hizAlan.SetValue(pc, hedefHiz);
+
+        StopAllCoroutines();
+        StartCoroutine(HiziGeriAl(pc, hizAlan, mevcutHiz));
+    }
+
+    private System.Collections.IEnumerator HiziGeriAl(PlayerController pc, FieldInfo hizAlan, float orijinalHiz)
+    {
+        yield return new WaitForSeconds(etkiSuresi);
+        if (pc != null && hizAlan != null)
+            hizAlan.SetValue(pc, orijinalHiz);
+    }
+}
