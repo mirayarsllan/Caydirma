@@ -168,15 +168,19 @@ public static class DonusumKurucu
  
         if (tur == 1 || tur == 2) CicekliTabak(b.transform, tur == 2);
         if (tur == 2) Halka(b.transform, "AltinYaldiz", 0.79f, FinalKurucu.Malzeme("Altin", "#d4a017", 1f, 0.8f), 0.035f);
-        if (tur == 3)
-        {
-            KahvehaneTabagi(b.transform);
-            Halka(b.transform, "KirmiziCizgi", 0.68f, FinalKurucu.Malzeme("KahvehaneKirmizi", "#c62828"), 0.04f);
-            Material cam = FinalKurucu.Saydam("KalinTaban", "#e6f2fa", 0.45f);
-            float r = FinalKurucu.Yaricap(-0.6f) * 2.15f;
-            FinalKurucu.Parca(PrimitiveType.Cylinder, "KalinTaban", b.transform, new Vector3(0f, -0.6f, 0f), new Vector3(r, 0.05f, r), cam);
-        }
+        if (tur == 3) KahvehaneSusle(b.transform);
         return kok;
+    }
+ 
+    /// <summary>Bardağı kahvehane bardağı yapar: kırmızı oval desenli tabak, kenarda kırmızı çizgi, kalın taban.
+    /// 6. bölümün oyuncusu da bunu kullanır (Bolum6Kurucu).</summary>
+    internal static void KahvehaneSusle(Transform bardak)
+    {
+        KahvehaneTabagi(bardak);
+        Halka(bardak, "KirmiziCizgi", 0.68f, FinalKurucu.Malzeme("KahvehaneKirmizi", "#c62828"), 0.04f);
+        Material cam = FinalKurucu.Saydam("KalinTaban", "#e6f2fa", 0.45f);
+        float r = FinalKurucu.Yaricap(-0.6f) * 2.15f;
+        FinalKurucu.Parca(PrimitiveType.Cylinder, "KalinTaban", bardak, new Vector3(0f, -0.6f, 0f), new Vector3(r, 0.05f, r), cam);
     }
  
     /// <summary>Bardağın altına çiçekli çay tabağı: beyaz porselen, kenarında pembe-beyaz çiçekler.</summary>

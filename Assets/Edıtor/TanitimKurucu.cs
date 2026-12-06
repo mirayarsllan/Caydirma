@@ -50,11 +50,20 @@ public static class TanitimKurucu
         { "level5", ("Kahkaha sarsıntısı! \"Ha-ha-ha!\" balonunu görünce hemen zıpla: sarsıntıda yerde olan bardak devrilir.", new[]
             {
                 new Oge("Çeyrek Altın", "Bolum5/Altin", TanitimTuru.Topla),
-                new Oge("Bonbonyer", "Bolum5/Bonbonyer", TanitimTuru.Zipla),
-                new Oge("Börek Tepsisi", "Bolum5/Borek", TanitimTuru.Zipla),
-                new Oge("Pasta Spatulası", "Bolum5/Spatula", TanitimTuru.Kay),
-                new Oge("Tatlı Çatalı", "Bolum5/Catal", TanitimTuru.Kay),
-                new Oge("Pasta (2 şerit)", "Bolum5/Pasta", TanitimTuru.SeritDegistir),
+                new Oge("Sarma Tabağı", "Bolum5/Sarma", TanitimTuru.Zipla),
+                new Oge("Börek Tepsisi (2 şerit)", "Bolum5/Borek", TanitimTuru.Zipla),
+                new Oge("Poğaça Sepeti", "Bolum5/Pogaca", TanitimTuru.Zipla),
+                new Oge("Sarmaya Uzanan Çatal", "Bolum5/Catal", TanitimTuru.Kay),
+                new Oge("Kek", "Bolum5/Kek", TanitimTuru.SeritDegistir),
+            }) },
+        { "level6", ("Zıplayan zarlar! Zar seke seke gelir, bazısı şerit değiştirir: sekişine bak, zıpla ya da yana kaç. Kahve telvesi yavaşlatır.", new[]
+            {
+                new Oge("Çay Fişi", "Bolum6/Fis", TanitimTuru.Topla),
+                new Oge("Zıplayan Zar", "Bolum6/Zar", TanitimTuru.Zipla),
+                new Oge("Tavla Kutusu", "Bolum6/Kutu", TanitimTuru.Zipla),
+                new Oge("Askılı Tepsi", "Bolum6/Tepsi", TanitimTuru.Kay),
+                new Oge("Okeyci", "Bolum6/Okeyci", TanitimTuru.Kay),
+                new Oge("Okey Taşları", "Bolum6/TasYigini", TanitimTuru.SeritDegistir),
             }) },
         { "level7", ("Kedi peşinde! Yanıp sönen şeritten hemen çık, pati geliyor. Yavaşlarsan kedi yaklaşır.", new[]
             {
@@ -82,7 +91,12 @@ public static class TanitimKurucu
         string sahne = EditorSceneManager.GetActiveScene().name;
         if (!Bolumler.TryGetValue(sahne, out var bilgi))
         {
-            Debug.Log("TanitimKurucu: " + sahne + " için hazır liste yok. BolumTanitimi eklendi, listeyi Inspector'dan doldur.");
+            // Başka bölümden kopyalanan eski liste yanlış kart göstermesin: temizle.
+            SerializedObject bos = new SerializedObject(bt);
+            bos.FindProperty("yenilik").stringValue = "";
+            bos.FindProperty("ogeler").arraySize = 0;
+            bos.ApplyModifiedProperties();
+            Debug.LogWarning("TanitimKurucu: " + sahne + " için hazır liste yok. Eski liste temizlendi; listeyi Inspector'dan doldur.");
             EditorSceneManager.MarkSceneDirty(EditorSceneManager.GetActiveScene());
             return;
         }
