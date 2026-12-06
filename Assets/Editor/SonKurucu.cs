@@ -101,7 +101,7 @@ public static class SonKurucu
 
     // ---------------- Arka plan: taş zemin, deniz duvarı, deniz, vapurlar, ağaçlar ----------------
 
-    private static void Manzara(Transform dekor)
+    internal static void Manzara(Transform dekor)
     {
         Material tas = FinalKurucu.Malzeme("ArnavutKaldirimi", "#cfc6b5");
         Material duvar = FinalKurucu.Malzeme("DenizDuvari", "#9c968a");
@@ -173,7 +173,7 @@ public static class SonKurucu
 
     // ---------------- Gün batımı ----------------
 
-    private static void Aksam()
+    internal static void Aksam()
     {
         foreach (Light l in Object.FindObjectsByType<Light>(FindObjectsSortMode.None))
             if (l.type == LightType.Directional)
@@ -301,7 +301,7 @@ public static class SonKurucu
 
     // ---------------- Kız Kulesi (denizde, adacıkta) ----------------
 
-    private static void KizKulesi(Transform dekor)
+    internal static void KizKulesi(Transform dekor)
     {
         Material kaya = FinalKurucu.Malzeme("KuleKaya", "#5b5350");
         Material sur = FinalKurucu.Malzeme("KuleSur", "#e9dfca");
@@ -338,7 +338,7 @@ public static class SonKurucu
 
     // ---------------- Karşı kıyı: cami ve minare siluetleri ----------------
 
-    private static void KarsiKiyi(Transform dekor)
+    internal static void KarsiKiyi(Transform dekor)
     {
         Material siluet = FinalKurucu.Malzeme("CamiSiluet", "#5e4c70");
         Transform kk = FinalKurucu.Grup("KarsiKiyi", dekor);
