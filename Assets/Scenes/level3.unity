@@ -5641,11 +5641,6 @@ MonoBehaviour:
   m_Script: {fileID: 1891779836}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CayPosetPaketDonusumu
-  donusumSuresi: 12
-  donusumZKonumu: 140
-  paketBuyumeCarpani: 1.3
-  cayPosetiModel: {fileID: 2025573832}
-  buyukCayPaketiModel: {fileID: 1431086573}
 --- !u!114 &7638074
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5658,11 +5653,6 @@ MonoBehaviour:
   m_Script: {fileID: 1063907395}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CayPosetPaketDonusumu
-  donusumSuresi: 12
-  donusumZKonumu: 140
-  paketBuyumeCarpani: 1.3
-  cayPosetiModel: {fileID: 2025573832}
-  buyukCayPaketiModel: {fileID: 1431086573}
 --- !u!114 &7638075
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5675,11 +5665,6 @@ MonoBehaviour:
   m_Script: {fileID: 487134344}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CayPosetPaketDonusumu
-  donusumSuresi: 12
-  donusumZKonumu: 140
-  paketBuyumeCarpani: 1.3
-  cayPosetiModel: {fileID: 2025573832}
-  buyukCayPaketiModel: {fileID: 1431086573}
 --- !u!114 &7638076
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5692,11 +5677,6 @@ MonoBehaviour:
   m_Script: {fileID: 1616320914}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CayPosetPaketDonusumu
-  donusumSuresi: 12
-  donusumZKonumu: 140
-  paketBuyumeCarpani: 1.3
-  cayPosetiModel: {fileID: 2025573832}
-  buyukCayPaketiModel: {fileID: 1431086573}
 --- !u!114 &7638077
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5709,11 +5689,6 @@ MonoBehaviour:
   m_Script: {fileID: 586018870}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CayPosetPaketDonusumu
-  donusumSuresi: 12
-  donusumZKonumu: 140
-  paketBuyumeCarpani: 1.3
-  cayPosetiModel: {fileID: 2025573832}
-  buyukCayPaketiModel: {fileID: 1431086573}
 --- !u!114 &7638078
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5726,11 +5701,6 @@ MonoBehaviour:
   m_Script: {fileID: 590231531}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CayPosetPaketDonusumu
-  donusumSuresi: 12
-  donusumZKonumu: 140
-  paketBuyumeCarpani: 1.3
-  cayPosetiModel: {fileID: 2025573832}
-  buyukCayPaketiModel: {fileID: 1431086573}
 --- !u!1 &8146267
 GameObject:
   m_ObjectHideFlags: 0
@@ -31429,7 +31399,7 @@ Material:
     - _ZWrite: 1
     m_Colors:
     - _BaseColor: {r: 0.98, g: 0.55, b: 0.08, a: 1}
-    - _Color: {r: 0.97999996, g: 0.54999995, b: 0.079999976, a: 1}
+    - _Color: {r: 0.97999996, g: 0.54999995, b: 0.07999996, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
   m_BuildTextureStacks: []
@@ -91934,7 +91904,7 @@ Material:
     - _ZWrite: 1
     m_Colors:
     - _BaseColor: {r: 0.98, g: 0.55, b: 0.08, a: 1}
-    - _Color: {r: 0.97999996, g: 0.54999995, b: 0.079999976, a: 1}
+    - _Color: {r: 0.97999996, g: 0.54999995, b: 0.07999996, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
   m_BuildTextureStacks: []
@@ -238375,9 +238345,6 @@ MonoBehaviour:
   m_Script: {fileID: 1160136357}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MarketZeminEtki
-  etkiTipi: 2
-  hizCarpani: 0.78
-  etkiSuresi: 2.4
 --- !u!65 &369564693
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -309446,7 +309413,7 @@ Material:
     - _ZWrite: 1
     m_Colors:
     - _BaseColor: {r: 0.24, g: 0.14, b: 0.08, a: 1}
-    - _Color: {r: 0.23999995, g: 0.13999996, b: 0.079999976, a: 1}
+    - _Color: {r: 0.23999995, g: 0.13999996, b: 0.07999996, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
   m_BuildTextureStacks: []
@@ -318477,7 +318444,7 @@ Material:
     - _ZWrite: 1
     m_Colors:
     - _BaseColor: {r: 0.98, g: 0.55, b: 0.08, a: 1}
-    - _Color: {r: 0.97999996, g: 0.54999995, b: 0.079999976, a: 1}
+    - _Color: {r: 0.97999996, g: 0.54999995, b: 0.07999996, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
   m_BuildTextureStacks: []
@@ -423140,7 +423107,7 @@ Material:
     - _ZWrite: 1
     m_Colors:
     - _BaseColor: {r: 0.24, g: 0.14, b: 0.08, a: 1}
-    - _Color: {r: 0.23999995, g: 0.13999996, b: 0.079999976, a: 1}
+    - _Color: {r: 0.23999995, g: 0.13999996, b: 0.07999996, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
   m_BuildTextureStacks: []
@@ -534345,7 +534312,7 @@ Material:
     - _ZWrite: 1
     m_Colors:
     - _BaseColor: {r: 0.98, g: 0.55, b: 0.08, a: 1}
-    - _Color: {r: 0.97999996, g: 0.54999995, b: 0.079999976, a: 1}
+    - _Color: {r: 0.97999996, g: 0.54999995, b: 0.07999996, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
   m_BuildTextureStacks: []
@@ -557571,9 +557538,6 @@ MonoBehaviour:
   m_Script: {fileID: 1160136357}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MarketZeminEtki
-  etkiTipi: 2
-  hizCarpani: 0.78
-  etkiSuresi: 2.4
 --- !u!65 &851236345
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -694075,9 +694039,6 @@ MonoBehaviour:
   m_Script: {fileID: 1160136357}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MarketZeminEtki
-  etkiTipi: 2
-  hizCarpani: 0.78
-  etkiSuresi: 2.4
 --- !u!65 &1053764445
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -942388,9 +942349,6 @@ MonoBehaviour:
   m_Script: {fileID: 1160136357}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MarketZeminEtki
-  etkiTipi: 2
-  hizCarpani: 0.78
-  etkiSuresi: 2.4
 --- !u!65 &1432759054
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -963295,6 +963253,59 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1461558894}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &1461590262
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1461590264}
+  - component: {fileID: 1461590263}
+  m_Layer: 0
+  m_Name: SesYoneticisi
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1461590263
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1461590262}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 13d6ecbb05be94c439afb9b165abae77, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SesYoneticisi
+  muzik: {fileID: 8300000, guid: 8b557b117b56640b1905152186a2b478, type: 3}
+  muzikSesi: 0.4
+  ziplamaSesi: {fileID: 0}
+  kaymaSesi: {fileID: 0}
+  carpmaSesi: {fileID: 0}
+  odulSesi: {fileID: 0}
+  kazanmaSesi: {fileID: 0}
+  kaybetmeSesi: {fileID: 0}
+  efektSesi: 0.8
+--- !u!4 &1461590264
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1461590262}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.40155, y: -0.12192, z: 36.6}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1461778138
 GameObject:
   m_ObjectHideFlags: 0
@@ -1122396,7 +1122407,7 @@ Material:
     - _ZWrite: 1
     m_Colors:
     - _BaseColor: {r: 0.24, g: 0.14, b: 0.08, a: 1}
-    - _Color: {r: 0.23999995, g: 0.13999996, b: 0.079999976, a: 1}
+    - _Color: {r: 0.23999995, g: 0.13999996, b: 0.07999996, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
   m_BuildTextureStacks: []
@@ -1171065,7 +1171076,7 @@ Material:
     - _ZWrite: 1
     m_Colors:
     - _BaseColor: {r: 0.98, g: 0.55, b: 0.08, a: 1}
-    - _Color: {r: 0.97999996, g: 0.54999995, b: 0.079999976, a: 1}
+    - _Color: {r: 0.97999996, g: 0.54999995, b: 0.07999996, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
   m_BuildTextureStacks: []
@@ -1236825,7 +1236836,7 @@ Material:
     - _ZWrite: 1
     m_Colors:
     - _BaseColor: {r: 0.98, g: 0.55, b: 0.08, a: 1}
-    - _Color: {r: 0.97999996, g: 0.54999995, b: 0.079999976, a: 1}
+    - _Color: {r: 0.97999996, g: 0.54999995, b: 0.07999996, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
   m_BuildTextureStacks: []
@@ -1239517,7 +1239528,7 @@ Material:
     - _ZWrite: 1
     m_Colors:
     - _BaseColor: {r: 0.24, g: 0.14, b: 0.08, a: 1}
-    - _Color: {r: 0.23999995, g: 0.13999996, b: 0.079999976, a: 1}
+    - _Color: {r: 0.23999995, g: 0.13999996, b: 0.07999996, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
   m_BuildTextureStacks: []
@@ -1334624,7 +1334635,7 @@ Material:
     - _ZWrite: 1
     m_Colors:
     - _BaseColor: {r: 0.24, g: 0.14, b: 0.08, a: 1}
-    - _Color: {r: 0.23999995, g: 0.13999996, b: 0.079999976, a: 1}
+    - _Color: {r: 0.23999995, g: 0.13999996, b: 0.07999996, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
   m_BuildTextureStacks: []
@@ -1408773,7 +1408784,7 @@ Material:
     - _ZWrite: 1
     m_Colors:
     - _BaseColor: {r: 0.24, g: 0.14, b: 0.08, a: 1}
-    - _Color: {r: 0.23999995, g: 0.13999996, b: 0.079999976, a: 1}
+    - _Color: {r: 0.23999995, g: 0.13999996, b: 0.07999996, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
   m_BuildTextureStacks: []
@@ -1428448,3 +1428459,4 @@ SceneRoots:
   - {fileID: 99124716}
   - {fileID: 467562721}
   - {fileID: 281517690}
+  - {fileID: 1461590264}
