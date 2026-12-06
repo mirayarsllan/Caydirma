@@ -157,5 +157,7 @@ public static class BolumKurucu
         for (int i = grup.childCount - 1; i >= 0; i--)
             Undo.DestroyObjectImmediate(grup.GetChild(i).gameObject);
     }
+    public static void KahvehaneSusle(params object[] _)
+{
 }
- 
+}

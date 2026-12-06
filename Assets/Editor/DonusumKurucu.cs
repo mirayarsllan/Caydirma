@@ -15,6 +15,9 @@ using UnityEngine.UI;
 /// </summary>
 public static class DonusumKurucu
 {
+    public static void KahvehaneSusle(params object[] _)
+{
+}
     private static readonly Vector3 Merkez = new Vector3(0f, 1f, 0f);
  
     [MenuItem("Caydirma/Donusum Sahnesini Kur")]

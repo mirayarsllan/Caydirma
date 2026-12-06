@@ -20,7 +20,7 @@ public static class Bolum3Kurucu
     private const float CayHizi = 11.5f;
 
     // Her satirda Z konumu ve uc serit bulunur.
-    // Altin dagilimi ayri olarak 20 adet olacak sekilde yapilir.
+    // Ticket dagilimi ayri olarak 20 adet olacak sekilde yapilir.
     private static readonly string[,] EngelPlani =
     {
         { "22", "IslakZemin", "-", "-" },
@@ -110,7 +110,7 @@ public static class Bolum3Kurucu
 
         MarketiKur(dekor);
         EngelPlaniniKur(engeller);
-        AltinlariKur(oduller); // Tam 20 altin.
+        AltinlariKur(oduller); // Tam 20 ticket
         TemizlikLevhalariniKur(dekor);
 
         GameObject player = GameObject.Find("Player");
@@ -118,7 +118,7 @@ public static class Bolum3Kurucu
 
         EditorSceneManager.MarkSceneDirty(EditorSceneManager.GetActiveScene());
         AssetDatabase.SaveAssets();
-        Debug.Log("Market kuruldu. Oduller grubunda tam 20 altin var.");
+        Debug.Log("Market kuruldu. Oduller grubunda tam 20 ticket var.");
     }
 
     private static void EngelPlaniniKur(Transform kok)
@@ -369,25 +369,30 @@ public static class Bolum3Kurucu
         g.gameObject.tag = "Engel";
     }
 
-    private static void AltinlariKur(Transform kok)
+  private static void AltinlariKur(Transform kok)
     {
-        Material altin = Mat("MarketAltinRengi", "#ffd23f", 0.55f, 0.8f);
-        Material parilti = Mat("AltinParilti", "#fff0a6", 0f, 0.9f);
-        // 20 adet: 10 cift, seritler arasinda dengeli dagilim.
+        Material ticketGovde = Mat("MarketTicketGovde", "#ffdf6b", 0.25f, 0.7f);
+        Material ticketSerit = Mat("MarketTicketSerit", "#e04f2b", 0.15f, 0.6f);
+        Material ticketIc = Mat("MarketTicketIc", "#fff9e0", 0f, 0.85f);
+
         float[] zler = { 30, 46, 63, 80, 97, 114, 131, 148, 165, 182, 199, 216, 233, 250, 267, 284, 301, 310, 318, 322 };
         float[] xler = { -2, 0, 2, -2, 0, 2, -2, 0, 2, -2, 0, 2, -2, 0, 2, -2, 0, 2, 0, -2 };
+
         for (int i = 0; i < 20; i++)
         {
-            GameObject a = new GameObject("MarketAltin_" + (i + 1).ToString("00"));
+            GameObject a = new GameObject("MarketTicket_" + (i + 1).ToString("00"));
             a.transform.SetParent(kok, false);
             a.transform.position = new Vector3(xler[i], 1.05f, zler[i]);
-            a.transform.rotation = Quaternion.Euler(90, 0, 0);
             a.transform.localScale = Vector3.one * 0.75f;
-            SphereCollider sc = a.AddComponent<SphereCollider>();
-            sc.isTrigger = true;
+
+            BoxCollider bc = a.AddComponent<BoxCollider>();
+            bc.isTrigger = true;
+            bc.size = new Vector3(0.95f, 0.62f, 0.22f);
+
             a.AddComponent<Odul>();
-            Parca(PrimitiveType.Cylinder, "AltinGovde", a.transform, Vector3.zero, new Vector3(0.72f, 0.12f, 0.72f), altin);
-            Parca(PrimitiveType.Cylinder, "AltinIc", a.transform, new Vector3(0, 0, -0.07f), new Vector3(0.4f, 0.025f, 0.4f), parilti);
+            Parca(PrimitiveType.Cube, "TicketGovde", a.transform, Vector3.zero, new Vector3(0.88f, 0.54f, 0.08f), ticketGovde);
+            Parca(PrimitiveType.Cube, "TicketSerit", a.transform, new Vector3(-0.28f, 0f, -0.045f), new Vector3(0.18f, 0.52f, 0.02f), ticketSerit);
+            Parca(PrimitiveType.Cube, "TicketIc", a.transform, new Vector3(0.12f, 0f, -0.045f), new Vector3(0.46f, 0.34f, 0.02f), ticketIc);
         }
     }
 
@@ -471,7 +476,61 @@ public static class Bolum3Kurucu
 
     private static void TemizlikLevhalariniKur(Transform kok)
     {
-        // Ilk engeldeki uyarinin disinda dekoratif levha eklenmez.
+        Material sari = Mat("TemizlikLevhaSari", "#ffd52a");
+        Material siyah = Mat("TemizlikLevhaSiyah", "#242424");
+        Material metal = Mat("TemizlikLevhaAyak", "#777f87", 0.7f, 0.5f);
+
+        float[] konumlar = { 48f, 116f, 188f, 252f };
+
+        for (int i = 0; i < konumlar.Length; i++)
+        {
+            int yon = i % 2 == 0 ? -1 : 1;
+
+            Transform levha = Grup("KayganZeminLevha", kok);
+            levha.position = new Vector3(yon * 2.65f, 0f, konumlar[i]);
+            levha.rotation = Quaternion.Euler(0f, yon < 0 ? 15f : -15f, 0f);
+
+            Parca(PrimitiveType.Cube, "SariLevha", levha,
+                new Vector3(0f, 1.05f, 0f),
+                new Vector3(0.95f, 1.05f, 0.12f), sari);
+
+            Parca(PrimitiveType.Cube, "UyariUcgenUst", levha,
+                new Vector3(0f, 1.25f, -0.075f),
+                new Vector3(0.58f, 0.07f, 0.035f), siyah);
+
+            Parca(PrimitiveType.Cube, "UyariUcgenSol", levha,
+                new Vector3(-0.25f, 1.05f, -0.075f),
+                new Vector3(0.07f, 0.42f, 0.035f), siyah,
+                new Vector3(0f, 0f, -30f));
+
+            Parca(PrimitiveType.Cube, "UyariUcgenSag", levha,
+                new Vector3(0.25f, 1.05f, -0.075f),
+                new Vector3(0.07f, 0.42f, 0.035f), siyah,
+                new Vector3(0f, 0f, 30f));
+
+            TextMesh yazi = new GameObject("LevhaYazisi").AddComponent<TextMesh>();
+            yazi.transform.SetParent(levha, false);
+            yazi.transform.localPosition = new Vector3(0f, 0.65f, -0.085f);
+            yazi.transform.localRotation = Quaternion.identity;
+            yazi.text = "DIKKAT!\nKAYGAN\nZEMIN";
+            yazi.fontSize = 30;
+            yazi.characterSize = 0.085f;
+            yazi.anchor = TextAnchor.MiddleCenter;
+            yazi.alignment = TextAlignment.Center;
+            yazi.color = Color.black;
+
+            Parca(PrimitiveType.Cube, "SolAyak", levha,
+                new Vector3(-0.3f, 0.08f, 0f),
+                new Vector3(0.12f, 0.16f, 0.65f), metal);
+
+            Parca(PrimitiveType.Cube, "SagAyak", levha,
+                new Vector3(0.3f, 0.08f, 0f),
+                new Vector3(0.12f, 0.16f, 0.65f), metal);
+
+            Parca(PrimitiveType.Cube, "AltDestek", levha,
+                new Vector3(0f, 0.12f, 0f),
+                new Vector3(0.75f, 0.12f, 0.12f), metal);
+        }
     }
 
     private static void DonusumBileseniniBagla(GameObject player)
@@ -697,7 +756,6 @@ public class CayPosetPaketDonusumu : MonoBehaviour
         }
     }
 }
-
 
 /// <summary>Oyuncu uyari alanina girince yukaridaki kolileri dusurur.</summary>
 public class MarketKoliDusur : MonoBehaviour
