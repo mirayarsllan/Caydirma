@@ -45538,7 +45538,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BolumYoneticisi
   bolumNumarasi: 4
   bolumSuresi: 50
-  carpmaYazisi: Ezildin!
+  carpmaYazisi: Devrildin!
   baslangicHakki: 1
   korunmaSuresi: 1.5
   ikiYildizIcinOdul: 11
@@ -45560,23 +45560,32 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BolumTanitimi
   ogeler:
-  - ad: Simit
-    model: {fileID: 4016878769268035712, guid: a27c03fe3e6ba9c4da9f736189dbd751, type: 3}
+  - ad: "K\xFCp \u015Eeker"
+    model: {fileID: 4129084595286162256, guid: 6a389cd3492cc54408e6770a00b43711, type: 3}
     tur: 0
-  - ad: Sandalye
-    model: {fileID: 8234415779221762561, guid: c8f7ffaa58d4fb74091af8bb21bfe6c1, type: 3}
+  - ad: Tuzluk
+    model: {fileID: 1107779693136572223, guid: 29d8ec44bf9e69c418893e94bf22fdc5, type: 3}
     tur: 1
-  - ad: "Saks\u0131"
-    model: {fileID: 396766178163466970, guid: 09b3c949303395a46831efe72054f97c, type: 3}
+  - ad: Zeytin
+    model: {fileID: 1075878239754764572, guid: 1b96a38b355b2a14f92d86d777ec31f1, type: 3}
     tur: 1
-  - ad: "I\u015F\u0131k Zinciri"
-    model: {fileID: 3652148896923447715, guid: cc28392d2d47f0d409ff9d06398c84ee, type: 3}
+  - ad: "K\xF6pr\xFC Ka\u015F\u0131k"
+    model: {fileID: 3441552799169747898, guid: 5603f7f6dd019424793e7dbdadceee8f, type: 3}
     tur: 2
-  - ad: Semaverli Masa
-    model: {fileID: 1916795500255964876, guid: 6ada7315714508846aecef36be8a753d, type: 3}
+  - ad: Uzanan El
+    model: {fileID: 7414071057804168359, guid: 16149fdd985bcc64fa0a19d2c9fe5207, type: 3}
+    tur: 2
+  - ad: "\xC7aydanl\u0131k"
+    model: {fileID: 4996010612452590065, guid: 811502ec6758c454b8f826fcaf27a44e, type: 3}
     tur: 3
-  yenilik: "K\xFCp \u015Feker,Tuzluk,Zeytin,K\xF6pr\xFC kar\u015F\u0131k,Uzanan el,\xC7aydanl\u0131k,Bal
-    Lekesi,Menemen."
+  - ad: Bal Lekesi
+    model: {fileID: 6677290586236750721, guid: 1713869a3a7ee5542a4661e6d4e6f702, type: 3}
+    tur: 4
+  - ad: Menemen
+    model: {fileID: 8093708624032732421, guid: 02744288a6ce4be4ba7fc527746ec634, type: 3}
+    tur: 4
+  yenilik: "Uzanan ellere dikkat: \xF6nce g\xF6lgesi yan\u0131p s\xF6ner! Bal lekesi
+    yava\u015Flat\u0131r, menemen tavas\u0131 s\u0131\xE7rar."
   herSeferindeGoster: 0
 --- !u!1 &776419800
 GameObject:
