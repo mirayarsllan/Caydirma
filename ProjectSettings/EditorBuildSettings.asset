@@ -12,8 +12,17 @@ EditorBuildSettings:
     path: Assets/Scenes/level2.unity
     guid: 44bed43721445c74ab15e15306fadded
   - enabled: 1
+    path: Assets/Scenes/level5.unity
+    guid: a3d575c88aba34be38c74f4aafd785a2
+  - enabled: 1
+    path: Assets/Scenes/level6.unity
+    guid: be106606347e2494abadb108804aac79
+  - enabled: 1
     path: Assets/Scenes/level7.unity
     guid: d29cc183c726a5b43963b375956ba128
+  - enabled: 1
+    path: Assets/Scenes/Donusum.unity
+    guid: f93cea3d2720a024cba594e11225a4f7
   - enabled: 1
     path: Assets/Scenes/Son.unity
     guid: 9557dc96293ba674aa97d09803c82c1d
