@@ -32511,6 +32511,59 @@ Transform:
   - {fileID: 1389003709}
   m_Father: {fileID: 1296436338}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &469565074
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 469565076}
+  - component: {fileID: 469565075}
+  m_Layer: 0
+  m_Name: SesYoneticisi
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &469565075
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 469565074}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 13d6ecbb05be94c439afb9b165abae77, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SesYoneticisi
+  muzik: {fileID: 8300000, guid: 5d86733483c3940ae98805e4a07b441d, type: 3}
+  muzikSesi: 0.4
+  ziplamaSesi: {fileID: 0}
+  kaymaSesi: {fileID: 0}
+  carpmaSesi: {fileID: 0}
+  odulSesi: {fileID: 0}
+  kazanmaSesi: {fileID: 0}
+  kaybetmeSesi: {fileID: 0}
+  efektSesi: 0.8
+--- !u!4 &469565076
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 469565074}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 1.33148, y: -0.40426, z: 121.35812}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &470359116
 GameObject:
   m_ObjectHideFlags: 0
@@ -149267,3 +149320,4 @@ SceneRoots:
   - {fileID: 1966594648}
   - {fileID: 2146256477}
   - {fileID: 1296436338}
+  - {fileID: 469565076}
