@@ -7,10 +7,9 @@ using UnityEngine.UI;
 /// <summary>
 /// Menü: Caydirma > Donusum Sahnesini Kur   (Donusum sahnesi açıkken)
 /// Her bölüm sonunun dönüşümünü hazırlar:
-///  1 Tohum → Yaprak               2 Yaprak → Kuru yaprak → Paket     3 Paket → Bardak
-///  4 Bardak → Çiçekli bardak      5 Çiçekli → Kahvehane bardağı    6 Kahvehane → Kahvehane (deniz kenarına)
-///  7 Paket → Büyük çay paketi (5 altın sonrası market dönüşümü için sahne modeli + adım)
-/// Eksik modelleri kurar, DonusumSahnesi'nin Adimlar listesini doldurur,
+///  1 Tohum → Yaprak            2 Yaprak → Kuru yaprak → Paket     3 Paket → Bardak
+///  4 Bardak → Çiçekli bardak   5 Çiçekli → Altın yaldızlı bardak  6 Altın → Kahvehane bardağı
+/// Eksik modelleri (KuruYaprak ve 4 bardak) kurar, DonusumSahnesi'nin Adimlar listesini doldurur,
 /// dönüşüm anında parlayan beyaz "Flas" görselini ekler. Var olan "Sıradaki" açıklamalarına dokunmaz.
 /// Tekrar çalıştırılabilir.
 /// </summary>
@@ -40,14 +39,10 @@ public static class DonusumKurucu
         GameObject eskiAltin = KokteBul("AltinBardak"); // artık kullanılmıyor (altın yaldız kaldırıldı)
         if (eskiAltin != null) Undo.DestroyObjectImmediate(eskiAltin);
         GameObject kahvehane = BardakModeli("KahvehaneBardagi", 3);
-
-        // Market dönüşümü için çay poşeti ve büyük çay paketi modelleri
-        GameObject cayPoseti = CayPosetiModeli();
-        GameObject buyukCayPaketi = BuyukCayPaketiModeli();
  
         SerializedObject so = new SerializedObject(ds);
         SerializedProperty adimlar = so.FindProperty("adimlar");
-        if (adimlar.arraySize < 7) adimlar.arraySize = 7;
+        if (adimlar.arraySize < 6) adimlar.arraySize = 6;
  
         Adim(adimlar, 0, tohum, null, yaprak,
             new[] { "Tohum su içti, filizlendi, fidan oldu..." },
@@ -67,9 +62,6 @@ public static class DonusumKurucu
         Adim(adimlar, 5, kahvehane, null, kahvehane,
             new[] { "Çaycı bardağı askılı tepsiye koydu..." },
             "Tavşan kanı çay, deniz kenarına yola çıktı!", "Son durak: deniz kenarında çay bahçesi.");
-        Adim(adimlar, 6, paket, null, buyukCayPaketi,
-            new[] { "5 altın toplandı, çay poşeti doldu..." },
-            "Artık büyük bir çay paketisin!", "Reyonlardan devam et.");
  
         MesajYazisiniDuzelt(ds);
         Image flas = FlasKur(ds);
@@ -77,14 +69,14 @@ public static class DonusumKurucu
         so.ApplyModifiedProperties();
  
         // Düzenlerken üst üste görünmesinler; oyunda DonusumSahnesi sırayla açar.
-        foreach (GameObject m in new[] { tohum, yaprak, kuru, paket, bardak, cicekli, kahvehane, cayPoseti, buyukCayPaketi })
+        foreach (GameObject m in new[] { tohum, yaprak, kuru, paket, bardak, cicekli, kahvehane })
         {
             Undo.RecordObject(m, "Gizle");
             m.SetActive(false);
         }
  
         EditorSceneManager.MarkSceneDirty(EditorSceneManager.GetActiveScene());
-        Debug.Log("DonusumKurucu: dönüşüm adımları ve çay poşeti / büyük paket modelleri hazır.");
+        Debug.Log("DonusumKurucu: 6 bölüm sonu dönüşümü hazır. Denemek için DonusumYoneticisi > Deneme Bolumu'nü değiştir.");
     }
  
     // ---------------- Adımlar ----------------
@@ -131,44 +123,6 @@ public static class DonusumKurucu
         Debug.LogWarning("DonusumKurucu: " + ad + " yoktu, basit şekliyle eklendi. Caydirma > Modelleri Guzellestir ile güzelleştir.");
         return g;
     }
-
-    private static GameObject CayPosetiModeli()
-    {
-        GameObject eski = KokteBul("CayPoseti");
-        if (eski != null) Undo.DestroyObjectImmediate(eski);
-
-        GameObject kok = new GameObject("CayPoseti");
-        Undo.RegisterCreatedObjectUndo(kok, "CayPoseti");
-        kok.transform.position = Merkez;
-
-        Material kagit = FinalKurucu.Malzeme("CayPosetiKagit", "#f5efe0");
-        Material etiket = FinalKurucu.Malzeme("CayEtiketKirmizi", "#c93b2b");
-        Material ip = FinalKurucu.Malzeme("CayPosetIpi", "#d8d2c5");
-
-        FinalKurucu.Parca(PrimitiveType.Cube, "PosetGovde", kok.transform, new Vector3(0f, -0.1f, 0f), new Vector3(0.75f, 0.9f, 0.14f), kagit);
-        FinalKurucu.Parca(PrimitiveType.Cube, "Etiket", kok.transform, new Vector3(0f, 0.02f, -0.08f), new Vector3(0.45f, 0.3f, 0.02f), etiket);
-        FinalKurucu.Parca(PrimitiveType.Cylinder, "Ip", kok.transform, new Vector3(0f, 0.55f, 0f), new Vector3(0.03f, 0.4f, 0.03f), ip);
-        return kok;
-    }
-
-    private static GameObject BuyukCayPaketiModeli()
-    {
-        GameObject eski = KokteBul("BuyukCayPaketi");
-        if (eski != null) Undo.DestroyObjectImmediate(eski);
-
-        GameObject kok = new GameObject("BuyukCayPaketi");
-        Undo.RegisterCreatedObjectUndo(kok, "BuyukCayPaketi");
-        kok.transform.position = Merkez;
-
-        Material yesil = FinalKurucu.Malzeme("BuyukCayPaketYesil", "#2f7d4a", 0.05f, 0.45f);
-        Material altin = FinalKurucu.Malzeme("BuyukCayPaketAltin", "#f2b705", 0.25f, 0.65f);
-        Material kirmizi = FinalKurucu.Malzeme("BuyukCayPaketKirmizi", "#c93b2b");
-
-        FinalKurucu.Parca(PrimitiveType.Cube, "BuyukKutu", kok.transform, new Vector3(0f, 0f, 0f), new Vector3(1.3f, 1.8f, 0.85f), yesil);
-        FinalKurucu.Parca(PrimitiveType.Cube, "AltinKusagi", kok.transform, new Vector3(0f, 0.1f, -0.44f), new Vector3(1.05f, 0.52f, 0.03f), altin);
-        FinalKurucu.Parca(PrimitiveType.Cube, "UstSerit", kok.transform, new Vector3(0f, 0.72f, -0.44f), new Vector3(1.18f, 0.2f, 0.03f), kirmizi);
-        return kok;
-    }
  
     /// <summary>Yaprağın kopyası: kahverengi, biraz büzüşmüş.</summary>
     private static GameObject KuruYaprak(GameObject yaprak)
@@ -214,15 +168,19 @@ public static class DonusumKurucu
  
         if (tur == 1 || tur == 2) CicekliTabak(b.transform, tur == 2);
         if (tur == 2) Halka(b.transform, "AltinYaldiz", 0.79f, FinalKurucu.Malzeme("Altin", "#d4a017", 1f, 0.8f), 0.035f);
-        if (tur == 3)
-        {
-            KahvehaneTabagi(b.transform);
-            Halka(b.transform, "KirmiziCizgi", 0.68f, FinalKurucu.Malzeme("KahvehaneKirmizi", "#c62828"), 0.04f);
-            Material cam = FinalKurucu.Saydam("KalinTaban", "#e6f2fa", 0.45f);
-            float r = FinalKurucu.Yaricap(-0.6f) * 2.15f;
-            FinalKurucu.Parca(PrimitiveType.Cylinder, "KalinTaban", b.transform, new Vector3(0f, -0.6f, 0f), new Vector3(r, 0.05f, r), cam);
-        }
+        if (tur == 3) KahvehaneSusle(b.transform);
         return kok;
+    }
+ 
+    /// <summary>Bardağı kahvehane bardağı yapar: kırmızı oval desenli tabak, kenarda kırmızı çizgi, kalın taban.
+    /// 6. bölümün oyuncusu da bunu kullanır (Bolum6Kurucu).</summary>
+    internal static void KahvehaneSusle(Transform bardak)
+    {
+        KahvehaneTabagi(bardak);
+        Halka(bardak, "KirmiziCizgi", 0.68f, FinalKurucu.Malzeme("KahvehaneKirmizi", "#c62828"), 0.04f);
+        Material cam = FinalKurucu.Saydam("KalinTaban", "#e6f2fa", 0.45f);
+        float r = FinalKurucu.Yaricap(-0.6f) * 2.15f;
+        FinalKurucu.Parca(PrimitiveType.Cylinder, "KalinTaban", bardak, new Vector3(0f, -0.6f, 0f), new Vector3(r, 0.05f, r), cam);
     }
  
     /// <summary>Bardağın altına çiçekli çay tabağı: beyaz porselen, kenarında pembe-beyaz çiçekler.</summary>
@@ -399,3 +357,4 @@ public static class BardakOnarici
         Debug.Log("BardakOnarici: " + sayi + " bardak parçası onarıldı.");
     }
 }
+ 
