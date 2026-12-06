@@ -5882,7 +5882,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c89a8c5a1a72aad4ba16f4a12d2cd160, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KarakterBicimi
-  baslangicBicimi: 6
+  baslangicBicimi: 2
   modeller:
   - bicim: 0
     model: {fileID: 728983956}
@@ -5890,6 +5890,9 @@ MonoBehaviour:
   - bicim: 1
     model: {fileID: 2069073827}
     carpmaYazisi: Kesildin!
+  - bicim: 6
+    model: {fileID: 893150892}
+    carpmaYazisi: Devrildin!
   - bicim: 6
     model: {fileID: 893150892}
     carpmaYazisi: Devrildin!

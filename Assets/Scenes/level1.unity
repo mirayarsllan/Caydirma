@@ -111514,7 +111514,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BolumYoneticisi
   bolumNumarasi: 1
   bolumSuresi: 50
-  carpmaYazisi: Ezildin!
+  carpmaYazisi: Kesildin!
   baslangicHakki: 1
   korunmaSuresi: 1.5
   ikiYildizIcinOdul: 11
